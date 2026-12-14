@@ -8,8 +8,9 @@ import (
 
 	"github.com/zeromicro/go-zero/core/logx"
 	"gorm.io/gorm/utils"
+
+	gl "gorm.io/gorm/logger"
 )
-import gl "gorm.io/gorm/logger"
 
 type GormLogger struct {
 	gl.Config
@@ -21,6 +22,7 @@ func NewGormLogger() *GormLogger {
 	l.LogLevel = gl.Info
 	l.Colorful = false
 	l.SlowThreshold = 500 * time.Millisecond
+	l.IgnoreRecordNotFoundError = true
 
 	return l
 }
